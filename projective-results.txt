@@ -1,0 +1,12 @@
+Medium primes=3951267 eligible weight=422453314457 (units 1/1000000000000)
+Observed window 2320..2808 alone: 4758 final bits, high > 0.594 without uniform tail
+observed: 487 digits, 489 columns, 144 classes mod 60, bits=813
+  small=172259160388010 medium=1853765572453 mean_cost<535740/1000000
+  low <= 196608/336413, high > 117/200
+constructed: 142 digits, 144 columns, 144 classes mod 60, bits=127
+  small=49611380722743 medium=838909904276 mean_cost<525254/1000000
+  low <= 196608/336413, high > 59/100
+Fibonacci repeat cost above R <= 1218395692383/1000000000000 in total
+ones: 190 digits, 192 columns, 12 classes mod 6, bits=133
+  small=68531757489537 medium=799223763524 mean_cost<438871/1000000
+  low <= 98304/152915, high > 643/1000

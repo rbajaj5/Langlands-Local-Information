@@ -28,6 +28,10 @@ The proof uses complete splitting in number fields and an upper bound sieve. The
 
 ## Does the ratio itself oscillate?
 
+**Update for $\log_3 2$.** Across the first 65,536 convergents, all 128 disjoint blocks of 512 columns contain a value below $0.589$ and a value above $0.609$. The full prefix has at least 89 values above $0.631$, and index 48176 is below $0.543$. These finite bounds hold for every choice of powers of two $b_i\ge256$ without a uniform prime-tail assumption. The [new recurrence test](RETURN.md) allows the digit pattern to change. The [squarefree alternative](RAYS.md) tests one convergent at a time. Neither establishes infinite recurrence for this slope.
+
+[Integer output](return-results.txt) · [Sharper prime estimate](TAIL.md) · [Shorter words and C17 verifier](PROJECTIVE.md) · [Squarefree checks](rays-results.txt)
+
 [Block estimates and Sobolev test](OSCILLATION.md) · [Prime bounds](order_tail.py) · [Convergents](oscillation.py) · [Output](oscillation-results.txt)
 
 For $\log_3 2$, each of four consecutive blocks of 3,000 convergents (indices 513 through 12512) contains ratios at most $0.57$ and ratios above $0.58$. This holds for every power of two $b\ge256$. The proof controls repeated prime divisors using determinants of convergents. A weighted oscillatory integral measures the separation of the full products.

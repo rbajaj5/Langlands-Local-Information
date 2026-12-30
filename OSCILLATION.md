@@ -8,6 +8,8 @@ The [earlier positivity argument](TOTIENT.md) rules out convergence to zero unde
 
 See [the audit and additional recurrence criteria](RECURRENCE.md) for a Hausdorff dimension bound and a sufficient digit pattern.
 
+For a larger finite certification, see [RETURN.md](RETURN.md). The new [prime estimate](TAIL.md) improves the bound on $D_{2^{26}}$ from $0.130$ to $0.1081$.
+
 ## 1. Results for the actual convergents
 
 Index the ordinary convergents by $v_i=(\ell_i,m_i)$, with $v_0=(0,1)$ used only for initialization. In what follows $i,r\ge1$. Take powers of two $b_i\ge256$ and put

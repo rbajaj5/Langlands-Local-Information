@@ -9,6 +9,8 @@ This note checks the [original oscillation argument](https://github.com/rbajaj5/
 
 [Corrected argument](OSCILLATION.md) · [Hausdorff dimension](#2-a-smaller-exceptional-set) · [Fibonacci criterion](#3-a-finite-word-sufficient-for-a-separation) · [Verifier](fibonacci_runs.py) · [Output](recurrence-results.txt)
 
+See [PROJECTIVE.md](PROJECTIVE.md) for shorter sufficient words and [RETURN.md](RETURN.md) for a recurrence test with varying digits that succeeds on all 128 tested blocks of 512 columns.
+
 ## 1. Audit findings
 
 The [corrected statement](OSCILLATION.md#1-results-for-the-actual-convergents) reserves index $0$ for initialization. Since $v_0=(0,1)$, the geometric sum there is $2^{b_0}-1$, divisible by 3 for even $b_0$. The prime assertions and blocks therefore start at $i,r\ge1$. No reported count or limit changes.
