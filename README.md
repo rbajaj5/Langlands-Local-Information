@@ -40,6 +40,8 @@ The proof uses complete splitting in number fields and an upper bound sieve. The
 
 **Simultaneous returns.** The first 31,867,017 digits of $\log_3 2$ [force a return through 17](FORCING.md) from every starting frame of determinant $\pm1$. Of 33,554,432 certified convergents, three return through 19 and none through 23. The [equivalent two-denominator test](MEDIANT.md) eliminates the large next digit from the [original criterion](ULTRAFILTER.md). The [metric theorem and counterexamples](BINARY.md) explain why the infinite case for this particular slope remains open. A [2-adic obstruction](PADE.md) rules out a family of direct Padé constructions.
 
+**What would force one ray?** If arbitrarily long copies of the tail starting at $a_5$ occur after a 1, [matrix cancellation](PREFIX.md) forces the $(3,5)$ ray at every depth. The hypothesis remains open. The [four fixed slopes](CUSPS.md) give exact tests, and an [adjacent-denominator criterion](ADJACENT.md) removes one sign from the auxiliary search. [Shifted Padé approximants](SHIFTED_PADE.md) meet every residue condition, with a proved obstruction at low orders.
+
 The [weaker test](OMISSIONS.md) allows missing primes. For a [larger family of approximants](BOX.md) prescribed recurrence and separated totient ratios follow unconditionally.
 
 [Integer output](return-results.txt) · [Sharper prime estimate](TAIL.md) · [Shorter words and C17 verifier](PROJECTIVE.md) · [Squarefree checks](rays-results.txt)

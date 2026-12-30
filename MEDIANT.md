@@ -4,6 +4,8 @@
 
 [Checks on the actual digits](FORCING.md) · [2-adic obstruction to a direct Padé construction](PADE.md) · [Proof tests](test_mediant.py)
 
+**Further reductions.** [ADJACENT](ADJACENT.md) needs only $D=M+1$ and at most $1+\omega(D)$ choices of shear. [CUSPS](CUSPS.md) gives four fixed slopes for all depths. [PREFIX](PREFIX.md) uses them to give a sufficient condition on the digits of the logarithm and a counterexample to ordinary prefix recurrence as a forcing argument. [SHIFTED_PADE](SHIFTED_PADE.md) separates the congruence conditions from the real approximation requirement.
+
 ## 1. Statement
 
 Let $M=4Q_n$ where $Q_n$ is the product of the odd primes through $n\ge3$. Take $y,c$ from the given row. A return is a convergent $P/q$ of $y$ with $q>1$ and $P\equiv cq\bmod M$. In each row $c\equiv3\bmod4$.
