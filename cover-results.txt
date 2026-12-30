@@ -1,0 +1,12 @@
+z row events full actual min_full last_full min_exact last_exact witness
+through 17 digits including zero 67103448 67116456 67111647 67114328 necessary events 15
+17 0 86 42 14 1 65101031 3 48451736 (619906, 800941)
+17 1 94 53 26 2 51289779 3 50039072 (118405, 148751)
+17 2 82 42 19 2 56611131 4 42146072 (804441, 916246)
+17 3 93 48 25 2 48813007 4 35187168 (1, 664297)
+row 2 irredundant certificate 21 positions, assignments checked 1741824
+through 19 digits including zero 67115750 67107459 67128193 67105383 necessary events 17
+19 0 6 3 2 no universal cover by size
+19 1 4 1 0 no universal cover by size
+19 2 3 2 1 no universal cover by size
+19 3 6 3 1 no universal cover by size
