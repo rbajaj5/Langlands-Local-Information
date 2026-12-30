@@ -1,0 +1,23 @@
+Orders of 3 and 2 checked at 5, 17 and 257.
+All eight prime and projective-line certificates passed.
+Columns in each group: c=1, c=2, c=4.
+Finite C_s(c/s). Exact fractions checked two ways, displayed rounded.
+(27, 17, 16)            0.576493252 0.323019735 0.091144133
+(46, 29, 4)             0.544002403 0.288122787 0.074232846
+Fixed prime controls. Independent Poisson walk agrees within 2e-12.
+mod 5                   0.535261429 0.286504797 0.082084999
+mod 17                  0.587869673 0.345590753 0.119432968
+mod 35                  0.551182583 0.304379386 0.093408576
+mod 73                  0.603393785 0.365362796 0.135352243
+mod 85                  0.548902347 0.301910117 0.091939197
+escape exp(-c/2)        0.606530660 0.367879441 0.135335283
+Arithmetic proxy only. Prime cutoff 3000000, divisor cap 20000.
+Each row omits at most the stated mass. No finite sieve error included.
+(65, 41, 16)            0.563305325 0.318489971 0.102725654
+  omitted mass <= 0.000765480
+(84, 53, 16)            0.550885655 0.304395606 0.093662768
+  omitted mass <= 0.000613943
+(485, 306, 32)          0.558245080 0.313238776 0.099545282
+  omitted mass <= 0.002099086
+(1054, 665, 32)         0.557679501 0.312536701 0.098943242
+  omitted mass <= 0.002394165

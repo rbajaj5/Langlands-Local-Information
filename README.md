@@ -14,6 +14,14 @@ Here $V_n$ is an explicit unramified sum of $n$ characters. For $n>1$ it is redu
 
 [Proof and exact source lines](PROOF.md) · [Collatz permutations as Frobenius classes](FROBENIUS.md) · [Verifier](langcheck.py) · [Output](results.txt)
 
+## What happens when each of the s Collatz switches is redrawn with probability c/s?
+
+[Critical correlation curve](CRITICAL.md) · [When a common limit exists](CONVERGENCE.md) · [Verifier](critical_profile.py) · [Output](critical-results.txt)
+
+In the labelled rational-cycle model, the number of actual bit changes approaches a Poisson law of mean $c/2$. The chance of no changes tends to $e^{-c/2}$. A nonempty set of changes can still preserve correlations through the primes of the denominator sieve. We give the limiting mixture of exponentials on every subsequence with stabilized arithmetic data.
+
+For **all consecutive convergents** of $\log_3 2$ taken together, a common curve exists exactly when $\varphi(P_b)/P_b\to0$. Then the curve is $e^{-c/2}$. We leave that arithmetic limit unresolved. Selecting one sign alone allows a second possibility, described in the convergence criterion.
+
 ## How fast does the acceptance decision lose correlation?
 
 [Two friendly proofs of the Poissonized DTC identity](POISSON.md) · [Verifier](poisson_dtc.py) · [Output](poisson-results.txt)
@@ -75,9 +83,10 @@ python tree_checks.py
 python ball_packing.py
 python ap_covariance.py
 python poisson_dtc.py
+python critical_profile.py
 ~~~
 
-The first two outputs are in [results.txt](results.txt), the next two in [austin-results.txt](austin-results.txt), the three tree checks in [gluing-results.txt](gluing-results.txt) and the last in [poisson-results.txt](poisson-results.txt). The tests are finite. The proofs are mathematical arguments for review, written with AI assistance. No Lean build, priority claim or assertion about the integer Collatz conjecture is intended.
+The first two outputs are in [results.txt](results.txt), the next two in [austin-results.txt](austin-results.txt), the three tree checks in [gluing-results.txt](gluing-results.txt), the DTC checks in [poisson-results.txt](poisson-results.txt) and the critical profile in [critical-results.txt](critical-results.txt). The tests are finite. The proofs are mathematical arguments for review, written with AI assistance. No Lean build, priority claim or assertion about the integer Collatz conjecture is intended.
 
 ## Reading
 
