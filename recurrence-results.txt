@@ -1,0 +1,3 @@
+Low beta <= 98304/152915, mean cost < 44117/100000, high beta > 643/1000
+Longest runs in digits 1..12512: 8 starting at [4963, 6647]
+Frequency terms in units of 1/1000000000000: small=357869230318, medium=3357197954

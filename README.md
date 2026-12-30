@@ -32,7 +32,11 @@ The proof uses complete splitting in number fields and an upper bound sieve. The
 
 For $\log_3 2$, each of four consecutive blocks of 3,000 convergents (indices 513 through 12512) contains ratios at most $0.57$ and ratios above $0.58$. This holds for every power of two $b\ge256$. The proof controls repeated prime divisors using determinants of convergents. A weighted oscillatory integral measures the separation of the full products.
 
-For almost every irrational slope in $(0,1)$, values at most $0.57$ and above $0.70$ both occur with positive lower density. **The infinite question for $\log_3 2$ remains unresolved here.** The note gives a sufficient recurrence test for that slope.
+For almost every irrational slope in $(0,1)$, values at most $0.57$ and above $0.70$ both occur with positive lower density. **The infinite question for $\log_3 2$ remains unresolved here.** The [Hausdorff dimension proof](RECURRENCE.md#2-a-smaller-exceptional-set) shows that the exceptional slopes have dimension strictly below one.
+
+The [Fibonacci criterion](RECURRENCE.md#3-a-finite-word-sufficient-for-a-separation) gives a sufficient condition under an explicit uniform prime-tail estimate. Every run of 1,020 consecutive continued-fraction digits equal to 1 forces values on both sides of $0.643$. Infinitely many such runs would imply oscillation. For $\log_3 2$, the longest runs among the first 12,512 digits have length eight.
+
+[Audit and indexing correction](RECURRENCE.md#1-audit-findings) · [Fibonacci verifier](fibonacci_runs.py) · [Output](recurrence-results.txt)
 
 ## What happens when each of the s Collatz switches is redrawn with probability c/s?
 
@@ -107,9 +111,10 @@ python critical_profile.py
 python totient_checks.py
 python order_tail.py
 python oscillation.py
+python fibonacci_runs.py
 ~~~
 
-The first two outputs are in [results.txt](results.txt), the next two in [austin-results.txt](austin-results.txt), the three tree checks in [gluing-results.txt](gluing-results.txt), the DTC checks in [poisson-results.txt](poisson-results.txt), the critical profile in [critical-results.txt](critical-results.txt), the totient checks in [totient-results.txt](totient-results.txt) and the last two checks in [oscillation-results.txt](oscillation-results.txt). The tests are finite. The proofs are mathematical arguments for review, written with AI assistance. No Lean build, priority claim or assertion about the integer Collatz conjecture is intended.
+The first two outputs are in [results.txt](results.txt), the next two in [austin-results.txt](austin-results.txt), the three tree checks in [gluing-results.txt](gluing-results.txt), the DTC checks in [poisson-results.txt](poisson-results.txt), the critical profile in [critical-results.txt](critical-results.txt), the totient checks in [totient-results.txt](totient-results.txt), the prime and block checks in [oscillation-results.txt](oscillation-results.txt) and the Fibonacci checks in [recurrence-results.txt](recurrence-results.txt). The tests are finite. The proofs are mathematical arguments for review, written with AI assistance. No Lean build, priority claim or assertion about the integer Collatz conjecture is intended.
 
 ## Reading
 

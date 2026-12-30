@@ -6,9 +6,11 @@ The [earlier positivity argument](TOTIENT.md) rules out convergence to zero unde
 
 [Prime estimates](order_tail.py) · [Convergent checks](oscillation.py) · [Exact output](oscillation-results.txt) · [Sobolev test](#3-an-oscillatory-integral-that-measures-the-gap)
 
+See [the audit and additional recurrence criteria](RECURRENCE.md) for a Hausdorff dimension bound and a sufficient digit pattern.
+
 ## 1. Results for the actual convergents
 
-Index the ordinary convergents by $v_i=(\ell_i,m_i)$, with $v_0=(0,1)$. Take powers of two $b_i\ge256$ and put
+Index the ordinary convergents by $v_i=(\ell_i,m_i)$, with $v_0=(0,1)$ used only for initialization. In what follows $i,r\ge1$. Take powers of two $b_i\ge256$ and put
 
 $$
 P_i=\frac{3^{b_i\ell_i}-2^{b_i m_i}}{3^{\ell_i}-2^{m_i}},
