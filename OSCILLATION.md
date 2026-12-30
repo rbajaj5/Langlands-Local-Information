@@ -198,11 +198,10 @@ from the first term of the series for twice the inverse hyperbolic tangent. Each
 
 ### Counting small odd orders in a dyadic interval
 
-For $n\ge26$ and $4\le H\le2^{n/2}$ we claim
+Let $N_n(H)$ count the primes $2^n<p\le2^{n+1}$ with $h_p<H$. For $n\ge26$ and $4\le H\le2^{n/2}$ we claim
 
 $$
-\#\{2^n<p\le2^{n+1}:h_p<H\}
-\le\frac23\,2^{n/2}H^{3/4}.
+N_n(H)\le\frac23\,2^{n/2}H^{3/4}.
 \qquad (5)
 $$
 
