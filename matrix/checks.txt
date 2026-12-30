@@ -1,0 +1,26 @@
+Enumerated all line words n=2,...,5 for every k. PASS
+Exact mixed trace, n=5, k=n/5: 72/5
+Exact mixed trace, n=10, k=n/5: 76/5
+Exact mixed trace, n=25, k=n/5: 392/25
+Exact mixed trace, n=50, k=n/5: 396/25
+minimum  threshold=1.668564493 H(2)=1.274002821 edge=4.481689070
+  diagonal list n=   20 q=2n: 1.198750463
+  diagonal list n=  200 q=2n: 1.271001381
+  diagonal list n= 2000 q=2n: 1.274406076
+  diagonal list n=20000 q=2n: 1.274116181
+typical  threshold=1.309511054 H(2)=1.957878703 edge=7.389056099
+  diagonal list n=   20 q=2n: 1.782147463
+  diagonal list n=  200 q=2n: 1.945988363
+  diagonal list n= 2000 q=2n: 1.957758100
+  diagonal list n=20000 q=2n: 1.957978792
+maximum  threshold=0.785789685 H(2)=10.920621462 edge=54.598150033
+  diagonal list n=   20 q=2n: 8.706304443
+  diagonal list n=  200 q=2n: 10.693431792
+  diagonal list n= 2000 q=2n: 10.903446948
+  diagonal list n=20000 q=2n: 10.919526121
+Haar     threshold=1.571579371 H(2)=1.497593640 edge=7.389056099
+  diagonal list n=   20 q=2n: 1.456951087
+  diagonal list n=  200 q=2n: 1.498992906
+  diagonal list n= 2000 q=2n: 1.498560293
+  diagonal list n=20000 q=2n: 1.497776133
+PASS

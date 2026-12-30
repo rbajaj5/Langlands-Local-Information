@@ -1,0 +1,4 @@
+seed=338 n=3 R=3844 d=750 unchanged=2344
+overlap=0.78968075 frame_distance=0.87918374
+max_list_error=0.41401534 perturbation_bound=16.07056114
+PASS

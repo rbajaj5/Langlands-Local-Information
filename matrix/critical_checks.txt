@@ -1,0 +1,18 @@
+n= 4: max thick interaction support sum=0.82565433
+n= 8: max thick interaction support sum=0.35391751
+n=16: max thick interaction support sum=0.15345561
+n=32: max thick interaction support sum=0.06990615
+t=4 s=[1, 1, 1, 1]: M=1.1718750  centered rank-one norm=1.2096622  row/column lower ratio=1.1712020  actual ratio=1.2248428
+t=4 s=[0, 1, 2, 3]: M=1.3531647  centered rank-one norm=1.3628177  row/column lower ratio=1.3528205  actual ratio=1.3903587
+t=4 s=[0, 0, 0, 0]: M=1.5625000  centered rank-one norm=1.6334678  row/column lower ratio=1.5618416  actual ratio=1.6623776
+t=8 s=[1, 1, 1, 1]: M=1.0116577  centered rank-one norm=1.0136367  row/column lower ratio=1.0116360  actual ratio=1.0142281
+t=8 s=[0, 1, 2, 3]: M=1.0215278  centered rank-one norm=1.0218918  row/column lower ratio=1.0214909  actual ratio=1.0228452
+t=8 s=[0, 0, 0, 0]: M=1.0314941  centered rank-one norm=1.0345929  row/column lower ratio=1.0314413  actual ratio=1.0360477
+Critical n=2^t. Values below are line factors M, not finite HGR values.
+t= 4: k=0, floor(n/5), n: 3.556725227, 5.475936712, 35.527136788
+t= 8: k=0, floor(n/5), n: 4.408598169, 7.233463397, 52.935370939
+t=12: k=0, floor(n/5), n: 4.477044092, 7.379146826, 54.491686330
+t=16: k=0, floor(n/5), n: 4.481398454, 7.388436034, 54.591485898
+t=32: k=0, floor(n/5), n: 4.481689066, 7.389056089, 54.598149931
+t=64: k=0, floor(n/5), n: 4.481689070, 7.389056099, 54.598150033
+PASS
