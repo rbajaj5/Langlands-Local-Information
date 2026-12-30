@@ -2,7 +2,7 @@
 
 Start with fair, independent switches in a labelled rational Collatz cycle. Keep a word when it gives the prescribed denominator. Redraw each switch independently with probability $\epsilon=c/s$, where $s$ is the number of switches. How correlated are the original and new decisions?
 
-**Answer.** Up to an error tending to zero, the curve is a weighted sum of exponentials computable from the primes of the sieve modulus $T=P_b$. A single redraw can leave a bit unchanged. The limiting mean number of actual changes is $c/2$. The probability of no changes tends to $e^{-c/2}$. A nonempty set of changes can still leave the two decisions correlated.
+**Answer.** Up to an error tending to zero, the curve is a weighted sum of exponentials computable from the primes of the sieve modulus $T=P_b$. A single redraw can leave a bit unchanged. The limiting mean number of actual changes is $c/2$. The probability of no changes tends to $e^{-c/2}$. A nonempty set of changes can still leave the two decisions correlated. The [uniform totient bound](TOTIENT.md) shows that the full sequence of convergents has multiple limiting curves.
 
 [When does one curve exist?](CONVERGENCE.md) · [Reproduce the calculations](critical_profile.py) · [Output](critical-results.txt) · [Initial slope and DTC](POISSON.md)
 
@@ -11,7 +11,7 @@ Start with fair, independent switches in a labelled rational Collatz cycle. Keep
 Write $f=1_{\{\gcd(Z,T)=1\}}$, where $Z=z_0+\sum_j w_j\eta_j$. The correlation is taken under the fair proposal law, **before** filtering. Set
 
 $$
-C_s(\epsilon)=\operatorname{Corr}(f(\eta),f(\eta^{(\epsilon)})),\qquad
+C_s(\epsilon)=\mathrm{Corr}(f(\eta),f(\eta^{(\epsilon)})),\qquad
 \beta_m=\frac{\varphi(T)}{T}.
 $$
 
@@ -28,7 +28,7 @@ A rate depends only on the coset $aH_q$. In particular, one may average over cos
 
 $$
 \Phi_m(c)=\frac{\beta_m}{1-\beta_m}
-\sum_{\substack{q\mid\operatorname{rad}(T)\\q>1}}\frac{A_q(c)}{\varphi(q)}.
+\sum_{q\mid\mathrm{rad}(T),\,q>1}\frac{A_q(c)}{\varphi(q)}.
 $$
 
 **Theorem.** For every fixed $C<\infty$,
@@ -45,9 +45,9 @@ F(c)=\left(1-\sum_{q\in\mathcal D}v_q\right)e^{-c/2}
 +\sum_{q\in\mathcal D}v_q A_q(c).}
 $$
 
-Both sums are absolutely convergent. The first coefficient is the probability mass that goes to arbitrarily large moduli. The formula permits positive mass there even when fixed primes persist. Whether this happens for these convergents is open in this analysis. When $B=0$ all the $v_q$ are zero.
+Both sums are absolutely convergent. The first coefficient is the probability mass that goes to arbitrarily large moduli. For the actual family, the [uniform reciprocal tail](TOTIENT.md#5-what-changes-in-the-correlation-theorem) gives $B=\prod_{p\in\mathcal P}(1-1/p)>0$ and $\sum_{q\in\mathcal D}v_q=1$. Thus the first coefficient is zero. We retain the general formula to separate the probabilistic derivation from that analytic input.
 
-**Does one limit work for the entire sequence?** For consecutive convergents with both signs included, [the companion proof](CONVERGENCE.md) shows this happens **if and only if** $\beta_m\to0$, in which case the curve is $e^{-c/2}$. We do not establish that arithmetic limit. For either sign alone, a second possibility is convergence of $\beta_m$ to a positive value with eventual stabilization of every fixed prime's membership. The theorem above covers both signs and any further selection.
+**Does one limit work for the entire sequence?** No. For consecutive convergents with both signs included, [the companion proof](CONVERGENCE.md) shows that a common limit would require $\beta_m\to0$. This contradicts the [totient estimate](TOTIENT.md). For either sign alone, curve convergence reduces to eventual stabilization of every fixed prime's membership.
 
 ## 2. Poissonization and the divisor weights
 
@@ -124,7 +124,7 @@ The preceding equidistribution was only for **fixed** $q$. Here is the uniform e
 
 $$
 V(a)=\frac1s\sum_j e(a w_j/q),\qquad
-L_{m,q}(a)=\frac{1-\operatorname{Re}V(a)}2.
+L_{m,q}(a)=\frac{1-\mathrm{Re}V(a)}2.
 $$
 
 If $i<j$ and $w_i\equiv w_j\bmod P$, then $P$ divides the nonzero integer $2^{a_j-a_i}-3^{d_i-d_j}$, of absolute value below $3^{K(j-i)}$. Each residue occurs at most $1+sK\ln 3/\ln P$ times. For a nonmatching pair, averaging its character over the $P$ component of the uniform unit frequency gives a factor $-1/(P-1)$, with all other factors bounded in modulus by one. Expanding the square therefore gives
@@ -145,14 +145,14 @@ Split at $P\le R$. Only finitely many squarefree $q$ occur below this cutoff, so
 Does the curve have the right initial slope? Write $G_m(c)=C_s(c/s)$. The derivative at zero agrees exactly with the derivative for the rate-one redraw clock because $1-e^{-c/s}$ and $c/s$ have the same derivative there. By the [Poissonized DTC identity](POISSON.md), with $Y_{\mathrm{acc}}$ the uniform accepted word,
 
 $$
--G_m'(0)=\frac{\operatorname{DTC}(Y_{\mathrm{acc}})-\log_2\mu}{2s(1-\mu)}
+-G_m'(0)=\frac{\mathrm{DTC}(Y_{\mathrm{acc}})-\log_2\mu}{2s(1-\mu)}
 =\frac{1-\prod_{p\mid T}\frac{p-2}{p-1}}{2(1-\beta_m)}+o(1).
 $$
 
 The second equality uses [the single-switch estimate](https://github.com/rbajaj5/collatz-conditional-information/blob/3e839e3e5435898a1f585f49c2a18f327eefff8c/PROOF.md#4-what-changes-at-single-switch-resolution). The same main term is exactly $-\Phi_m'(0)$. To check this directly, average $1-2\lambda_q(a)$ over the units. The result is $(-1)^{\omega(q)}/\varphi(q)$, where $\omega(q)$ counts prime divisors, by the [unit sum calculation](CONVERGENCE.md). Including the empty product for a moment gives
 
 $$
-\beta_m\sum_{q\mid\operatorname{rad}(T)}
+\beta_m\sum_{q\mid\mathrm{rad}(T)}
 \frac{(-1)^{\omega(q)}}{\varphi(q)^2}
 =\beta_m\prod_{p\mid T}\left(1-\frac1{(p-1)^2}\right)
 =\prod_{p\mid T}\frac{p-2}{p-1}.
@@ -184,7 +184,7 @@ Run with Python 3.10 or later and the standard library.
 python critical_profile.py
 ~~~
 
-[The verifier](critical_profile.py) compares rational Walsh sums with the direct transition matrices. It checks five fixed moduli against a separate Poisson random walk, starting uniformly on units and adding a uniform element of $H_q$ at each jump of a rate-$1/2$ clock. It also verifies the [eight-prime certificate](CONVERGENCE.md) by integer modular arithmetic.
+[The verifier](critical_profile.py) compares rational Walsh sums with the direct transition matrices. It checks five fixed moduli against a separate Poisson random walk, starting uniformly on units and adding a uniform element of $H_q$ at each jump of a clock of rate $1/2$. It also verifies the [eight-prime certificate](CONVERGENCE.md) by integer modular arithmetic.
 
 The last four rows of [the output](critical-results.txt) estimate $\Phi_m$ for actual convergents, labelled $(m,\ell,b)$. They include squarefree divisors up to 20,000 and test primes up to $D=3{,}000{,}000$. For $p\ge5$, membership in $T$ is equivalent to $X\ne Y$ and $X^b=Y^b$ modulo $p$, since $p\nmid b$. As $T<2^{b\max(2\ell,m)}$, at most $J=\lfloor b\max(2\ell,m)/\lfloor\log_2 D\rfloor\rfloor$ prime factors exceed $D$. The known totient product times $1-J/D$ lower bounds $\beta_m$. Substituting that lower bound gives lower weights. The missing mass is one minus their sum and bounds the additive truncation error since all exponentials lie in $[0,1]$. Values of exponentials use floating point. **The mass bound covers truncation of the arithmetic prediction only.** We supply no finite error bound for the sieve or the passage from empirical to subgroup rates.
 

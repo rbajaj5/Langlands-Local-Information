@@ -1,0 +1,12 @@
+50778 divisibility checks and 220 full splitting checks passed.
+Selberg identities and majorant passed (1161 survivors of 10000).
+Route B arithmetic (rounded): tail bound 1.143847714, lower bound 0.001242426.
+Certified beta intervals, prime cutoff 3000000, rounded outwards.
+Side      ell       m    b    lower        upper
+above      12      19    8    0.7399688    0.7399711
+below      41      65   16    0.6703725    0.6703864
+above      53      84   16    0.7450249    0.7450449
+below     306     485   32    0.7092763    0.7094969
+above     665    1054   32    0.6419939    0.6424278
+below   15601   24727   64    0.8313194    0.8585324
+above   31867   50508   64    0.6842849    0.7316564

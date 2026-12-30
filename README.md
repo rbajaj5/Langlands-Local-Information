@@ -14,13 +14,25 @@ Here $V_n$ is an explicit unramified sum of $n$ characters. For $n>1$ it is redu
 
 [Proof and exact source lines](PROOF.md) · [Collatz permutations as Frobenius classes](FROBENIUS.md) · [Verifier](langcheck.py) · [Output](results.txt)
 
+## Does the Collatz totient ratio tend to zero?
+
+**No.** For every coprime positive pair $\ell,m$ and power of two $b$, the geometric sum $P_b=(3^{b\ell}-2^{bm})/(3^\ell-2^m)$ satisfies
+
+$$
+\frac{\varphi(P_b)}{P_b}>\frac1{1000}.
+$$
+
+[Proof and analytic inputs](TOTIENT.md) · [Verifier](totient_checks.py) · [Certified examples](totient-results.txt)
+
+The proof uses complete splitting in number fields and an upper bound sieve. The zero-free half-plane of Cureton and Thorner suffices for a uniform positive lower bound. The explicit constant uses the stronger Dedekind ERH result and Grenié–Molteni's prime ideal estimate. The [note](TOTIENT.md) separates these inputs from the finite checks. Whether the ratio converges to a positive value is a different question.
+
 ## What happens when each of the s Collatz switches is redrawn with probability c/s?
 
 [Critical correlation curve](CRITICAL.md) · [When a common limit exists](CONVERGENCE.md) · [Verifier](critical_profile.py) · [Output](critical-results.txt)
 
 In the labelled rational-cycle model, the number of actual bit changes approaches a Poisson law of mean $c/2$. The chance of no changes tends to $e^{-c/2}$. A nonempty set of changes can still preserve correlations through the primes of the denominator sieve. We give the limiting mixture of exponentials on every subsequence with stabilized arithmetic data.
 
-For **all consecutive convergents** of $\log_3 2$ taken together, a common curve exists exactly when $\varphi(P_b)/P_b\to0$. Then the curve is $e^{-c/2}$. We leave that arithmetic limit unresolved. Selecting one sign alone allows a second possibility, described in the convergence criterion.
+Across **all consecutive convergents** of $\log_3 2$, the [uniform bound](TOTIENT.md) and [eight-prime certificate](CONVERGENCE.md) now rule out a common limiting curve. No probability mass escapes to large moduli. A selected sequence has a limiting curve precisely when, for every fixed prime $p$, membership $p\mid P_b$ eventually stabilizes.
 
 ## How fast does the acceptance decision lose correlation?
 
@@ -29,7 +41,7 @@ For **all consecutive convergents** of $\log_3 2$ taken together, a common curve
 Redraw one uniformly chosen bit at each ring of a rate-one Poisson clock. For a nonconstant Boolean rule on the fair cube, let $C(t)$ be the stationary acceptance autocorrelation, $\mu$ the acceptance probability, and $Y$ a uniform accepted word of length $s$. With dual total correlation (DTC) measured in bits,
 
 $$
--C'(0)=\frac{\operatorname{DTC}(Y)-\log_2\mu}{2s(1-\mu)}.
+-C'(0)=\frac{\mathrm{DTC}(Y)-\log_2\mu}{2s(1-\mu)}.
 $$
 
 Counting forced bits and following Walsh characters give the same initial rate. Two three-bit examples show why the rate leaves the rest of the curve undetermined. The note also explains when the number of changed bits has a Poisson approximation and when Berry–Esseen gives a normal approximation.
@@ -84,9 +96,10 @@ python ball_packing.py
 python ap_covariance.py
 python poisson_dtc.py
 python critical_profile.py
+python totient_checks.py
 ~~~
 
-The first two outputs are in [results.txt](results.txt), the next two in [austin-results.txt](austin-results.txt), the three tree checks in [gluing-results.txt](gluing-results.txt), the DTC checks in [poisson-results.txt](poisson-results.txt) and the critical profile in [critical-results.txt](critical-results.txt). The tests are finite. The proofs are mathematical arguments for review, written with AI assistance. No Lean build, priority claim or assertion about the integer Collatz conjecture is intended.
+The first two outputs are in [results.txt](results.txt), the next two in [austin-results.txt](austin-results.txt), the three tree checks in [gluing-results.txt](gluing-results.txt), the DTC checks in [poisson-results.txt](poisson-results.txt), the critical profile in [critical-results.txt](critical-results.txt) and the totient checks in [totient-results.txt](totient-results.txt). The tests are finite. The proofs are mathematical arguments for review, written with AI assistance. No Lean build, priority claim or assertion about the integer Collatz conjecture is intended.
 
 ## Reading
 

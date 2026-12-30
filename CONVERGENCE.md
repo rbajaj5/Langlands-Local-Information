@@ -4,12 +4,14 @@ This note continues [the critical profile theorem](CRITICAL.md). Throughout, con
 
 ## 1. Criterion on any selected sequence
 
+**Update.** The [uniform totient bound](TOTIENT.md) excludes case 1 below and makes the density in case 2 automatic once the prime memberships stabilize. Thus there is **no common limit along all consecutive convergents**. We give the original criterion first because it uses no zero-free theorem.
+
 Let $T_m=P_b$ and $\beta_m=\varphi(T_m)/T_m$ as in the theorem. A limit exists exactly in the following two cases.
 
 1. $\beta_m\to0$. The curve is $e^{-c/2}$.
 2. $\beta_m\to B>0$ and for every fixed prime $p$, the truth value of $p\mid T_m$ is eventually constant. The curve is the stated mixture for $B$ and the persistent prime set $\mathcal P$.
 
-This applies, in particular, when selecting just one sign of the approximation. **For the sequence of all consecutive convergents, only case 1 is possible if a limit exists.** Section 3 proves this additional assertion. We have not determined whether $\beta_m\to0$ for the actual convergents of $\log_3 2$.
+This applies, in particular, when selecting just one sign of the approximation. **For the sequence of all consecutive convergents, only case 1 is possible if a limit exists.** Section 3 proves this additional assertion. The new estimate gives $\beta_m>1/1000$ for every convergent with positive numerator.
 
 ### Why the curve remembers the primes
 
@@ -69,7 +71,7 @@ Eventually $2^{390}\mid b$ since $b$ is an unbounded power of two tending to inf
 
 ## 4. A sufficient condition for more than one limit point
 
-Here is one way to test the remaining arithmetic question. If the full sequence satisfies
+This alternative sufficient condition uses only the elementary arithmetic argument below and the earlier profile theorem. The [uniform totient proof](TOTIENT.md) avoids the growth condition entirely by using stronger analytic inputs. If the full sequence satisfies
 
 $$
 \liminf_{N\to\infty}\frac{\ln m_N}{N}<\infty,
