@@ -14,6 +14,18 @@ Here $V_n$ is an explicit unramified sum of $n$ characters. For $n>1$ it is redu
 
 [Proof and exact source lines](PROOF.md) · [Collatz permutations as Frobenius classes](FROBENIUS.md) · [Verifier](langcheck.py) · [Output](results.txt)
 
+## How fast does the acceptance decision lose correlation?
+
+[Two friendly proofs of the Poissonized DTC identity](POISSON.md) · [Verifier](poisson_dtc.py) · [Output](poisson-results.txt)
+
+Redraw one uniformly chosen bit at each ring of a rate-one Poisson clock. For a nonconstant Boolean rule on the fair cube, let $C(t)$ be the stationary acceptance autocorrelation, $\mu$ the acceptance probability, and $Y$ a uniform accepted word of length $s$. With dual total correlation (DTC) measured in bits,
+
+$$
+-C'(0)=\frac{\operatorname{DTC}(Y)-\log_2\mu}{2s(1-\mu)}.
+$$
+
+Counting forced bits and following Walsh characters give the same initial rate. Two three-bit examples show why the rate leaves the rest of the curve undetermined. The note also explains when the number of changed bits has a Poisson approximation and when Berry–Esseen gives a normal approximation.
+
 ## Can the 2-adic and 3-adic trees share a hierarchy?
 
 [Read the gluing proof](GLUING.md) · [Check the Austin–Panchenko covariance argument](ACCEPTANCE.md) · [See exact outputs and witnesses](gluing-results.txt)
@@ -62,9 +74,10 @@ python coordinates.py
 python tree_checks.py
 python ball_packing.py
 python ap_covariance.py
+python poisson_dtc.py
 ~~~
 
-The first two outputs are in [results.txt](results.txt), the next two in [austin-results.txt](austin-results.txt) and the final three in [gluing-results.txt](gluing-results.txt). The tests are finite. The proofs are mathematical arguments for review, written with AI assistance. No Lean build, priority claim or assertion about the integer Collatz conjecture is intended.
+The first two outputs are in [results.txt](results.txt), the next two in [austin-results.txt](austin-results.txt), the three tree checks in [gluing-results.txt](gluing-results.txt) and the last in [poisson-results.txt](poisson-results.txt). The tests are finite. The proofs are mathematical arguments for review, written with AI assistance. No Lean build, priority claim or assertion about the integer Collatz conjecture is intended.
 
 ## Reading
 
