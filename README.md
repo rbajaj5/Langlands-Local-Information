@@ -24,7 +24,17 @@ Over $\mathbb F_2$, six of the sixteen two-by-two matrices are invertible. For a
 | First column | $\log_2(4/3)$ bits |
 | Both columns | $\log_2(8/3)$ bits |
 
-The first column must be nonzero. The second must avoid the span of the first. Each extra column contributes one more local factor. At fixed $p$ the conditional mutual information stays positive as $n$ grows, even though the **maximal correlation** of the two ends at each fixed middle tends to zero as $1/(p^n-1)$.
+The first column of $A+B+C$ must be nonzero. The second must avoid the span of the first. Each extra column contributes one more local factor. At fixed $p$ the conditional mutual information stays positive as $n$ grows, even though the **maximal correlation** of the two ends at each fixed middle tends to zero as $1/(p^n-1)$.
+
+## Why small maximal correlation can coexist with strong dependence
+
+[Read the proof using Tim Austin's TC and DTC framework](AUSTIN.md) · [See the finite checks](austin-results.txt)
+
+Let $D_n=\log_2 L_p(1,V_n)$. For the accepted triple the total correlation is $D_n$ and the dual total correlation is $2D_n$. This attains equality in [Austin's Lemma 4.13](https://arxiv.org/pdf/1809.10272v4#page=21). At fixed $B=b$, the two remaining variables have TC and DTC both equal to $D_n$.
+
+At a fixed middle, maximal correlation measures the largest nonconstant singular value of conditional expectation between the ends. In this model the **sum of squares of all nonconstant singular values** is $2^{D_n}-1$. At $p=2,n=3$ the largest singular value is just $1/7$, yet 49 rank-one frequencies each contribute $1/49$ to the sum. More generally the contribution from rank $r$ is exactly $L_p(1,V_r)-L_p(1,V_{r-1})$, with the rank-zero local value set to one.
+
+The choice of coordinates matters. Over $\mathbb F_2$, each column shares exactly one bit with all the other columns combined. Its maximal correlation with them is $1/\sqrt{2^n-1}$. So the same triple, viewed as $3n$ columns, has DTC equal to $3n-D_n$ bits even as every column's maximal correlation with the rest vanishes.
 
 ## Where Collatz enters
 
@@ -39,13 +49,15 @@ Use Python 3.10 or later, with the standard library only.
 ~~~sh
 python langcheck.py
 python frobenius.py
+python spectrum.py
+python coordinates.py
 ~~~
 
-The outputs are recorded in [results.txt](results.txt). The tests are finite. The proofs are mathematical arguments for review, written with AI assistance. No Lean build, priority claim or assertion about the integer Collatz conjecture is intended.
+The first two outputs are in [results.txt](results.txt) and the last two in [austin-results.txt](austin-results.txt). The tests are finite. The proofs are mathematical arguments for review, written with AI assistance. No Lean build, priority claim or assertion about the integer Collatz conjecture is intended.
 
 ## Reading
 
 - Xinwen Zhu, [*Arithmetic and Geometric Langlands Program*](https://arxiv.org/abs/2504.07502), for the larger question of reciprocity.
-- Tim Austin, [*Multi-variate correlation and mixtures of product measures*](https://arxiv.org/abs/1809.10272), §4.1, for total and dual total correlation.
+- Tim Austin, [*Multi-variate correlation and mixtures of product measures*](https://arxiv.org/abs/1809.10272), §§4 and 8, for total and dual total correlation and examples of laws close to products.
 - Alain Escassut, [*Survey on the Kakutani problem in p-adic analysis I*](https://sjm.ba/index.php/sjm/article/view/61), §1, for ultrametric disks and Gauss norms.
 - Yan Li and Su Hu, [*Gauss sums over some matrix groups*](https://arxiv.org/abs/1105.4513), for the established matrix character sum behind the correlation calculation.
