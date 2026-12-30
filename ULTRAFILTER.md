@@ -4,6 +4,8 @@
 
 For $\log_3 2$, exactly two of the first $2^{24}$ columns pass the original test through 19. See [the integer output](ultrafilter-results.txt) and §5. The [relaxed test](OMISSIONS.md) permits some missing primes. A [separate theorem](BOX.md) proves prescribed returns for a wider class of approximations.
 
+**Follow-up.** The [two-denominator criterion](MEDIANT.md) removes the next-digit requirement by changing the auxiliary slopes. The [expanded search](FORCING.md) certifies 33,554,432 convergents and gives an exact forcing length through prime 17. Section 5 below retains the original, shorter run for reproducibility.
+
 ## 1. Which finite intersections suffice?
 
 Write $\theta=\ln 2/\ln 3=[0;a_1,a_2,\ldots]$. Use $v_{-1}=(1,0)$, $v_0=(0,1)$ and $v_i=v_{i-2}+a_i v_{i-1}=(\ell_i,m_i)$. All sets of indices below use $i\ge1$. Put

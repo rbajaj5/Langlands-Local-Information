@@ -2,6 +2,7 @@
 from math import gcd, prod
 from unittest import TestCase, main
 
+from digit_witness import witness
 from oscillation import convergents
 from ultrafilter_check import RAYS
 
@@ -48,8 +49,10 @@ def crt(conditions):
 class ReturnTests(TestCase):
     def test_threshold(self):
         # Two adjacent convergents enclose the actual irrational.
-        original = list(columns(convergents(768)[0]))
+        theta = convergents(768)[0]
+        original = list(columns(theta))
         for w in RAYS:
+            indices = {transform(w, z): i for i, z in enumerate(original)}
             endpoints = [transform(w, z) for z in original[-2:]]
             image = list(columns(common_digits(*endpoints)))
             self.assertGreater(len(image), 750)
@@ -71,7 +74,10 @@ class ReturnTests(TestCase):
                     s = xi[j-1][1]
                     h = -s*pow(q, -1, M) % M
                     if digits[j+1] >= M+h:
-                        predicted.add((c*q-M*r, q))
+                        point = (c*q-M*r, q)
+                        predicted.add(point)
+                        self.assertEqual(witness(theta[1:], indices[point], w, M),
+                                         (h, digits[j+1]))
                 self.assertEqual(actual, direct)
                 self.assertEqual(direct, predicted)
                 if Q <= 15:
