@@ -20,9 +20,11 @@ static void require(int ok)
     }
 }
 
-/* Check before products. Sums of two signed 31-bit magnitudes, multiplied
- * by one such magnitude and added to another, still fit signed 64 bits. */
-static int small(Z x) { return -2147483647LL <= x && x <= 2147483647LL; }
+/* Bound all single entries and input digits by H=3e9. A product plus
+ * one entry fits in signed 64 bits since H^2+H < 2^63. During export,
+ * digit<=a/c<=H and digit*(c+d)<=a+b. Thus (digit+1)*(c+d)<=4H,
+ * including the comparison before export. Also q,s<M<=INT_MAX. */
+static int small(Z x) { return -3000000000LL <= x && x <= 3000000000LL; }
 
 int main(void)
 {

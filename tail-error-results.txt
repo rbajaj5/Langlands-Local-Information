@@ -1,0 +1,6 @@
+original digits 67108864 last shift 67108797
+power-of-two lower bound exponent 114508095
+parity 0 candidates 4305 shift 22495632 a5 copy at 22495637
+minimum times 100000000000000000 between 2706533140 and 2706533141
+parity 1 candidates 4379 shift 9701237 a5 copy at 9701242
+minimum times 100000000000000000 between 1788723484 and 1788723485

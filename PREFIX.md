@@ -1,5 +1,7 @@
 # One changed digit and the return problem for log₃ 2
 
+**Follow-up.** [LOG_RETURN](LOG_RETURN.md) gives a restriction on overlaps specific to the logarithm, an arithmetic equivalence and a scan of $2^{26}$ digits. The [one-digit construction](MARKER.md) separates exact recurrence from simultaneous modular recurrence.
+
 **Returns at unbounded depths for the actual logarithm remain unproved here.** The [two-denominator criterion](MEDIANT.md) can be reduced to [four fixed continued fractions](CUSPS.md). This gives a sufficient condition involving just one change in the context of the actual digits, with a stronger conclusion than squarefree divisibility. There is also a counterexample to replacing it by recurrence of the original continued fraction.
 
 The [adjacent-denominator proof](ADJACENT.md) gives a second exact reduction. The [shifted Padé construction](SHIFTED_PADE.md) enforces the prescribed congruences at every depth for rational approximations. Their reduced denominators remain the obstacle to getting ordinary convergents.

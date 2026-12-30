@@ -72,6 +72,12 @@ class CuspTests(TestCase):
             result = run([exe], input=" ".join(map(str, digits[1:54])),
                          capture_output=True, text=True)
             self.assertNotEqual(result.returncode, 0)
+            # Residual matrix [[9,2],[2,0]] immediately before the last
+            # digit. The first value reproduces the large entry at 47089149.
+            for x in (275537802, 333333333, 333333334):
+                result = run([exe], input=f"1 1 1 2 1 4 {x}",
+                             capture_output=True, text=True)
+                self.assertEqual(result.returncode == 0, 9*x+2 <= 3000000000)
 
 
 if __name__ == "__main__":

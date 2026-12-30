@@ -2,7 +2,7 @@
  * cc -O3 -std=c17 certified_cf.c -lgmp -o certified_cf
  * ./certified_cf 65536 > digits.txt
  * Output: a_1 through a_N separated by spaces. The initial 0 is omitted.
- * Add -fopenmp to compute two independent logarithms concurrently.
+ * Add -fopenmp to compute three logarithms and large matrix products concurrently.
  */
 #include <errno.h>
 #include <gmp.h>
@@ -39,12 +39,13 @@ static void split(mpz_t t, mpz_t d, unsigned long a, unsigned long b,
     mpz_clears(u,v,w,NULL);
 }
 
-/* For m=5 or 7, return L with L < 2^bits * ln((m+1)/(m-1)) < L+2.
+/* For m=31,49,161, return L with L < 2^bits * ln((m+1)/(m-1)) < L+2.
  * The omitted 2*atanh tail is below m^(-2n) <= 2^(-bits). */
 static void logarithm(mpz_t l, unsigned long bits, unsigned long m)
 {
     unsigned long q = m*m;
-    unsigned long n = m == 5 ? (bits+3)/4 : (bits+4)/5;
+    unsigned long r = m == 31 ? 9 : m == 49 ? 11 : 14;
+    unsigned long n = (bits+r-1)/r;
     mpz_t d,w;
     mpz_inits(d,w,NULL);
     split(l,d,0,n,q);
@@ -70,10 +71,25 @@ static void clear(Matrix *f)
 static void undo(mpz_t u, mpz_t v, const Matrix *f, unsigned long n,
                  const mpz_t x, const mpz_t y)
 {
-    mpz_mul(u,f->d,x);
-    mpz_submul(u,f->b,y);
-    mpz_mul(v,f->a,y);
-    mpz_submul(v,f->c,x);
+#ifdef _OPENMP
+#pragma omp parallel sections if(n>=131072) num_threads(2)
+#endif
+    {
+#ifdef _OPENMP
+#pragma omp section
+#endif
+        {
+            mpz_mul(u,f->d,x);
+            mpz_submul(u,f->b,y);
+        }
+#ifdef _OPENMP
+#pragma omp section
+#endif
+        {
+            mpz_mul(v,f->a,y);
+            mpz_submul(v,f->c,x);
+        }
+    }
     if (n%2) {
         mpz_neg(u,u);
         mpz_neg(v,v);
@@ -92,7 +108,7 @@ static void product_entry(mpz_t dest, const mpz_t x, const mpz_t y,
 static int extract(Matrix *f, unsigned long *digits, unsigned long n,
                    const mpz_t xx, const mpz_t yy, unsigned long rate)
 {
-    unsigned long bits = rate*n + 128;
+    unsigned long bits = rate*n + 350;
     unsigned long length = mpz_sizeinbase(xx,2);
     unsigned long shift = length > bits ? length-bits : 0;
     mpz_t x,y,u,v;
@@ -126,10 +142,27 @@ static int extract(Matrix *f, unsigned long *digits, unsigned long n,
             ok = extract(&h,digits+k,n-k,u,v,rate);
         }
         if (ok) {
-            product_entry(f->a,g.a,g.b,h.a,h.c);
-            product_entry(f->b,g.a,g.b,h.b,h.d);
-            product_entry(f->c,g.c,g.d,h.a,h.c);
-            product_entry(f->d,g.c,g.d,h.b,h.d);
+#ifdef _OPENMP
+#pragma omp parallel sections if(n>=131072) num_threads(4)
+#endif
+            {
+#ifdef _OPENMP
+#pragma omp section
+#endif
+                { product_entry(f->a,g.a,g.b,h.a,h.c); }
+#ifdef _OPENMP
+#pragma omp section
+#endif
+                { product_entry(f->b,g.a,g.b,h.b,h.d); }
+#ifdef _OPENMP
+#pragma omp section
+#endif
+                { product_entry(f->c,g.c,g.d,h.a,h.c); }
+#ifdef _OPENMP
+#pragma omp section
+#endif
+                { product_entry(f->d,g.c,g.d,h.b,h.d); }
+            }
         }
         clear(&h);
         clear(&g);
@@ -163,37 +196,50 @@ int main(int argc, char **argv)
     }
     unsigned long *digits=malloc(n*sizeof(*digits));
     if (!digits) return 1;
-    unsigned long bits=4*n+256;
+    unsigned long bits=7*n/2+256;
     mpz_t l,m,x,y;
     mpz_inits(l,m,x,y,NULL);
 #ifdef _OPENMP
-#pragma omp parallel sections num_threads(2)
+#pragma omp parallel sections num_threads(3)
 #endif
     {
 #ifdef _OPENMP
 #pragma omp section
 #endif
-        { logarithm(l,bits,5); }
+        { logarithm(l,bits,31); }
 #ifdef _OPENMP
 #pragma omp section
 #endif
-        { logarithm(m,bits,7); }
+        { logarithm(m,bits,49); }
+#ifdef _OPENMP
+#pragma omp section
+#endif
+        { logarithm(x,bits,161); }
     }
-    /* l/2^bits approximates ln(3/2), m/2^bits approximates ln(4/3).
-     * x,y approximate 2^bits times ln3,ln2 respectively. */
-    mpz_add(y,l,m);
-    mpz_add(x,y,l);
+    /* l,m,x scaled by 2^(-bits) enclose logs of 16/15,25/24,81/80
+     * from below. Form log 2 with weights 7,5,3 and log 3 with 11,8,5.
+     * Each input error is <2 scaled units, giving bounds 30 and 48. */
+    mpz_mul_ui(y,l,7);
+    mpz_addmul_ui(y,m,5);
+    mpz_addmul_ui(y,x,3);
+    mpz_mul_ui(x,x,5);
+    mpz_addmul_ui(x,l,11);
+    mpz_addmul_ui(x,m,8);
+    mpz_set_ui(l,0);
+    mpz_set_ui(m,0);
+    mpz_realloc2(l,1);
+    mpz_realloc2(m,1);
     int ok=0;
-    for (unsigned long rate=5; rate<=8 && !ok; rate+=3) {
+    for (unsigned long rate=4; rate<=8 && !ok; rate+=4) {
         Matrix f;
         init(&f);
         if (extract(&f,digits,n,x,y,rate)) {
-            mpz_add_ui(y,y,4);
+            mpz_add_ui(y,y,30);
             ok=inside(&f,n,x,y);
-            mpz_sub_ui(y,y,4);
-            mpz_add_ui(x,x,6);
+            mpz_sub_ui(y,y,30);
+            mpz_add_ui(x,x,48);
             ok=ok && inside(&f,n,x,y);
-            mpz_sub_ui(x,x,6);
+            mpz_sub_ui(x,x,48);
             if (ok) fprintf(stderr,"Certified %lu digits, last denominator %zu bits\n",
                             n,mpz_sizeinbase(f.a,2));
         }

@@ -1,5 +1,7 @@
 # Ultrafilters and the actual convergents of log₃ 2
 
+**New scan.** [Which large partial quotients actually force a ray?](THRESHOLD.md) classifies the rejections, gives two counting tests and finds four returns through 19 in $2^{26}$ convergents. [A sharp obstruction](ALMOST.md) shows why missing by one at every depth cannot suffice.
+
 **The prescribed finite-intersection property is still open here.** There are two different assertions about the actual convergents. We prove that some compatible local directions recur together, even for adjacent pairs and prime powers. To use [RAYS.md](RAYS.md) we need one of four specified directions. We reduce that question exactly to a partial quotient inequality and exhibit a continued fraction for which every test at a single odd prime power recurs but the joint test fails.
 
 For $\log_3 2$, exactly two of the first $2^{24}$ columns pass the original test through 19. See [the integer output](ultrafilter-results.txt) and §5. The [relaxed test](OMISSIONS.md) permits some missing primes. A [separate theorem](BOX.md) proves prescribed returns for a wider class of approximations.
