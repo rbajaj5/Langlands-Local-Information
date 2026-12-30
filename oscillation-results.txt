@@ -1,0 +1,16 @@
+p > 67108864: weighted < 0.130, h=1 cost < 0.0009, inverse < 0.015
+65536 < p < 67108864: 3951267 primes, h=1 at [65537, 13631489]
+upper bounds in units of 1/1000000000000: weighted=39252679008, h=1 cost=15332150
+upper bound for sum 1/((p-1)h) in the same units: 42781457
+low witness (10717,5321) mod 11520 gives beta <= 7077888/12447281
+primitive mean through 65536 <= 329463488279/1000000000000
+Upper bounds on mean, growth and log cost in millionths
+first last mean+ growth+ log_cost+ low_count first_low
+513 3512 327171 1181882 532561 6 1511
+high count >= 64 energy >= 2/1359375
+3513 6512 329175 1201777 538179 15 3639
+high count >= 33 energy >= 11/5800000
+6513 9512 328323 1171704 532213 8 6629
+high count >= 66 energy >= 11/5437500
+9513 12512 329099 1183502 535226 3 10457
+high count >= 49 energy >= 49/87000000

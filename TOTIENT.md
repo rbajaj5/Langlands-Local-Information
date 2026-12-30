@@ -7,7 +7,7 @@ P_b=\frac{3^{b\ell}-2^{bm}}{3^\ell-2^m},\qquad
 \boxed{\displaystyle \frac{\varphi(P_b)}{P_b}>\frac1{1000}.}
 $$
 
-The point of the constant is uniformity. It is conservative. We make no claim that the ratio itself converges. By the [eight-prime argument](CONVERGENCE.md), **the critical correlation curves have no common limit** along all consecutive convergents.
+The point of the constant is uniformity. It is conservative. The [scalar oscillation note](OSCILLATION.md) gives certified fluctuations over four blocks and a separate almost-everywhere theorem. The limit question for this specific slope remains unresolved here. By the [eight-prime argument](CONVERGENCE.md), **the critical correlation curves have no common limit** along all consecutive convergents.
 
 [Consequences for the curves](#5-what-changes-in-the-correlation-theorem) · [Finite checks](totient_checks.py) · [Output](totient-results.txt)
 

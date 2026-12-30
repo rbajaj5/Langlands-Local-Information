@@ -24,7 +24,15 @@ $$
 
 [Proof and analytic inputs](TOTIENT.md) · [Verifier](totient_checks.py) · [Certified examples](totient-results.txt)
 
-The proof uses complete splitting in number fields and an upper bound sieve. The zero-free half-plane of Cureton and Thorner suffices for a uniform positive lower bound. The explicit constant uses the stronger Dedekind ERH result and Grenié–Molteni's prime ideal estimate. The [note](TOTIENT.md) separates these inputs from the finite checks. Whether the ratio converges to a positive value is a different question.
+The proof uses complete splitting in number fields and an upper bound sieve. The zero-free half-plane of Cureton and Thorner suffices for a uniform positive lower bound. The explicit constant uses the stronger Dedekind ERH result and Grenié–Molteni's prime ideal estimate. The [note](TOTIENT.md) separates these inputs from the finite checks.
+
+## Does the ratio itself oscillate?
+
+[Block estimates and Sobolev test](OSCILLATION.md) · [Prime bounds](order_tail.py) · [Convergents](oscillation.py) · [Output](oscillation-results.txt)
+
+For $\log_3 2$, each of four consecutive blocks of 3,000 convergents (indices 513 through 12512) contains ratios at most $0.57$ and ratios above $0.58$. This holds for every power of two $b\ge256$. The proof controls repeated prime divisors using determinants of convergents. A weighted oscillatory integral measures the separation of the full products.
+
+For almost every irrational slope in $(0,1)$, values at most $0.57$ and above $0.70$ both occur with positive lower density. **The infinite question for $\log_3 2$ remains unresolved here.** The note gives a sufficient recurrence test for that slope.
 
 ## What happens when each of the s Collatz switches is redrawn with probability c/s?
 
@@ -97,9 +105,11 @@ python ap_covariance.py
 python poisson_dtc.py
 python critical_profile.py
 python totient_checks.py
+python order_tail.py
+python oscillation.py
 ~~~
 
-The first two outputs are in [results.txt](results.txt), the next two in [austin-results.txt](austin-results.txt), the three tree checks in [gluing-results.txt](gluing-results.txt), the DTC checks in [poisson-results.txt](poisson-results.txt), the critical profile in [critical-results.txt](critical-results.txt) and the totient checks in [totient-results.txt](totient-results.txt). The tests are finite. The proofs are mathematical arguments for review, written with AI assistance. No Lean build, priority claim or assertion about the integer Collatz conjecture is intended.
+The first two outputs are in [results.txt](results.txt), the next two in [austin-results.txt](austin-results.txt), the three tree checks in [gluing-results.txt](gluing-results.txt), the DTC checks in [poisson-results.txt](poisson-results.txt), the critical profile in [critical-results.txt](critical-results.txt), the totient checks in [totient-results.txt](totient-results.txt) and the last two checks in [oscillation-results.txt](oscillation-results.txt). The tests are finite. The proofs are mathematical arguments for review, written with AI assistance. No Lean build, priority claim or assertion about the integer Collatz conjecture is intended.
 
 ## Reading
 
