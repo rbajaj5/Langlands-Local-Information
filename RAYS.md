@@ -2,6 +2,8 @@
 
 One convergent at a time suffices. The four directions below need only match modulo distinct odd primes. No higher odd prime powers, prescribed blocks of digits, or lower bound on the frequency of visits are required. The infinite recurrence for $\log_3 2$ remains open here.
 
+The [ultrafilter analysis](ULTRAFILTER.md) gives an equivalent partial quotient test and extends the finite search to 16,777,216 columns. See also the [criterion allowing omissions](OMISSIONS.md).
+
 ## 1. Statement
 
 Use the ordinary convergent columns $v_i=(\ell_i,m_i)$ of an irrational slope in $(0,1)$, with $v_0=(0,1)$ and $i\ge1$. For arbitrary powers of two $b_i\ge256$, put

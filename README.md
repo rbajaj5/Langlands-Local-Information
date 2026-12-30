@@ -30,6 +30,8 @@ The proof uses complete splitting in number fields and an upper bound sieve. The
 
 **Update for $\log_3 2$.** Across the first 65,536 convergents, all 128 disjoint blocks of 512 columns contain a value below $0.589$ and a value above $0.609$. The full prefix has at least 89 values above $0.631$, and index 48176 is below $0.543$. These finite bounds hold for every choice of powers of two $b_i\ge256$ without a uniform prime-tail assumption. The [new recurrence test](RETURN.md) allows the digit pattern to change. The [squarefree alternative](RAYS.md) tests one convergent at a time. Neither establishes infinite recurrence for this slope.
 
+**Simultaneous returns.** Among the first 16,777,216 certified convergents, exactly two pass the four-ray test through 19 and none through 23. The [ultrafilter argument and exact digit criterion](ULTRAFILTER.md) separate recurrence with unspecified directions from the prescribed finite intersections. The [weaker test](OMISSIONS.md) allows missing primes. For a [larger family of approximants](BOX.md) prescribed recurrence and separated totient ratios follow unconditionally.
+
 [Integer output](return-results.txt) · [Sharper prime estimate](TAIL.md) · [Shorter words and C17 verifier](PROJECTIVE.md) · [Squarefree checks](rays-results.txt)
 
 [Block estimates and Sobolev test](OSCILLATION.md) · [Prime bounds](order_tail.py) · [Convergents](oscillation.py) · [Output](oscillation-results.txt)
