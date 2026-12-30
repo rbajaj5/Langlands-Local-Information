@@ -14,6 +14,14 @@ Here $V_n$ is an explicit unramified sum of $n$ characters. For $n>1$ it is redu
 
 [Proof and exact source lines](PROOF.md) · [Collatz permutations as Frobenius classes](FROBENIUS.md) · [Verifier](langcheck.py) · [Output](results.txt)
 
+## What changes when the matrix size grows with the switch blocks?
+
+[Matrix proofs and audit guide](matrix/README.md) · [Critical correlation](matrix/Critical-Correlation.md) · [Voiculescu–Haar comparison](matrix/Haar-Comparison.md)
+
+In the independent determinant experiment, entry biases of order $1/n$ can change maximal correlation by a constant factor. The proposed leading term comes from the best matched row or column of the two end laws after fixing the middle matrix. In the five-element example, the minimum, typical and maximum limits of $(5^n-1)\rho$ are $e^{3/2}$, $e^2$ and $e^4$.
+
+A Haar rotation of the relative Fourier basis also gives $e^2$ at the top. The proposed normalized singular-value moments distinguish the two models when the moment order grows with $n$. Both arguments are open for review. The [finite checks](matrix/README.md#reproduce) include optional NumPy calculations.
+
 ## Does the Collatz totient ratio tend to zero?
 
 **No.** For every coprime positive pair $\ell,m$ and power of two $b$, the geometric sum $P_b=(3^{b\ell}-2^{bm})/(3^\ell-2^m)$ satisfies
@@ -104,7 +112,7 @@ The choice of coordinates matters. Over $\mathbb F_2$, each column shares exactl
 
 ## Run locally
 
-Use Python 3.10 or later, with the standard library only.
+The commands below use Python 3.10 or later and the standard library. The [matrix checks](matrix/README.md#reproduce) list their dependencies separately.
 
 ~~~sh
 python langcheck.py
