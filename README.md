@@ -14,6 +14,14 @@ Here $V_n$ is an explicit unramified sum of $n$ characters. For $n>1$ it is redu
 
 [Proof and exact source lines](PROOF.md) · [Collatz permutations as Frobenius classes](FROBENIUS.md) · [Verifier](langcheck.py) · [Output](results.txt)
 
+## Can the 2-adic and 3-adic trees share a hierarchy?
+
+[Read the gluing proof](GLUING.md) · [Check the Austin–Panchenko covariance argument](ACCEPTANCE.md) · [See exact outputs and witnesses](gluing-results.txt)
+
+In the labelled rational-cycle model, the two trees read a switch word in opposite directions. Intersecting balls at a common scale gives one hierarchy on all words. Keeping **each original ball** as a cluster is stricter. In the 15-switch example, the largest subset on which that works has **240 of 22,431** accepted words.
+
+On a full grid of independent fair binary labels of depths $u,v$, exactly $\min(u,v)$ bits of side information suffice to split the grid into compatible groups. For a separate experiment on the accept/reject decisions before filtering, we derive the exact uniform distance of their normalized covariance from the nearest ultrametric similarity. Under the local sieve hypotheses this distance is at least $1/16-o(1)$ in the critical family.
+
 ## The smallest matrix example
 
 Over $\mathbb F_2$, six of the sixteen two-by-two matrices are invertible. For any fixed middle matrix, each choice of the left one permits six choices of the right one. The right one by itself is uniform over sixteen possibilities. The difference is $\log_2(16/6)=1.415037\ldots$ bits.
@@ -51,13 +59,17 @@ python langcheck.py
 python frobenius.py
 python spectrum.py
 python coordinates.py
+python tree_checks.py
+python ball_packing.py
+python ap_covariance.py
 ~~~
 
-The first two outputs are in [results.txt](results.txt) and the last two in [austin-results.txt](austin-results.txt). The tests are finite. The proofs are mathematical arguments for review, written with AI assistance. No Lean build, priority claim or assertion about the integer Collatz conjecture is intended.
+The first two outputs are in [results.txt](results.txt), the next two in [austin-results.txt](austin-results.txt) and the final three in [gluing-results.txt](gluing-results.txt). The tests are finite. The proofs are mathematical arguments for review, written with AI assistance. No Lean build, priority claim or assertion about the integer Collatz conjecture is intended.
 
 ## Reading
 
 - Xinwen Zhu, [*Arithmetic and Geometric Langlands Program*](https://arxiv.org/abs/2504.07502), for the larger question of reciprocity.
 - Tim Austin, [*Multi-variate correlation and mixtures of product measures*](https://arxiv.org/abs/1809.10272), §§4 and 8, for total and dual total correlation and examples of laws close to products.
+- Tim Austin and Dmitry Panchenko, [*A hierarchical version of the de Finetti and Aldous-Hoover representations*](https://arxiv.org/abs/1301.1259), Theorem 2, for arrays indexed by a product of trees.
 - Alain Escassut, [*Survey on the Kakutani problem in p-adic analysis I*](https://sjm.ba/index.php/sjm/article/view/61), §1, for ultrametric disks and Gauss norms.
 - Yan Li and Su Hu, [*Gauss sums over some matrix groups*](https://arxiv.org/abs/1105.4513), for the established matrix character sum behind the correlation calculation.
